@@ -1,5 +1,8 @@
 # Hybrid Peptidomimetic Disruptors Targeting Tau Nucleation Cores in Alzheimer's Disease
 
+**Author:** Bruno Loureiro Desidera  
+**In Loving Memory:** *Dedicated to **Maria Aparecida Desidera** — victim of Alzheimer's disease. Released freely without patents so that science may reach everyone in need.*
+
 In silico drug-discovery, ADMET profiling, and automated wet-lab kinetic analysis pipeline targeting amyloidogenic steric zipper motifs ($^{306}\text{VQIVYK}^{311}$ / $\text{VQIVKK}$) of the microtubule-associated protein Tau in Alzheimer's Disease.
 
 ---
@@ -114,6 +117,7 @@ python .\analyze_tht_ic50.py --kinetics-csv wetlab_kinetics_template.csv --dose-
 The complete manuscript detailing the thermodynamic modeling, high-throughput screening, ADMET profiling, and wet-lab validation protocol is available directly in this repository:
 
 * **Full Manuscript (PDF):** [`Tau_Inhibition_Paper.pdf`](./Tau_Inhibition_Paper.pdf)
+* **LaTeX Source:** [`manuscript.tex`](./manuscript.tex)
 ---
 
 ## 8. Open Science & License (No Patents)
@@ -123,3 +127,24 @@ This research is released openly without patent restrictions so that any academi
 * **Code & Data:** Released under the [MIT License](./LICENSE).
 * **Manuscript & Figures:** Released under **CC BY 4.0** (free to share and adapt with attribution).
 * **Scientific Note:** All leads reported here are *in silico* predictions awaiting experimental wet-lab validation (ThT, CD, TEM). Researchers running the benchtop protocol are welcome to open an Issue or Pull Request with raw experimental CSV results.
+
+---
+
+## 9. Cryptographic Integrity & Timestamp Proof (SHA-256)
+
+To establish verifiable **Prior Art** and guarantee byte-for-byte integrity of the manuscript, screening datasets, figures, and simulation scripts:
+
+* **Timestamp (UTC):** `2026-12-12 19:40:30 UTC`
+* **Manuscript PDF SHA-256 (`Tau_Inhibition_Paper.pdf`):** `761b9562fe0551f2b58d5824d128d42612dc87e712975a9397b47d41efa43076`
+* **Master Manifest SHA-256 (`SHA256SUMS.txt`):** `d36f73a2d0360cbb6fa8da3914c68de437de525e8e0cec50b66c2bb95e7600a4`
+* **Full File Checksums:** [`SHA256SUMS.txt`](./SHA256SUMS.txt)
+
+### Verify Integrity Locally
+```bash
+# Linux / macOS / Git Bash
+sha256sum -c SHA256SUMS.txt
+```
+```powershell
+# Windows PowerShell
+Get-FileHash .\Tau_Inhibition_Paper.pdf -Algorithm SHA256
+```
