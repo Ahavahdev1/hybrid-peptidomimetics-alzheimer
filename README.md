@@ -4,7 +4,7 @@ Computational drug-discovery, ADMET profiling, and wet-lab analysis pipeline tar
 
 ## Key In Silico Findings
 * **Lead Candidate 1:** `Ac-PGRGRG-NH2` — Proline-Glycine-Arginine flexible $\beta$-sheet breaker (`Score Tau: 88.31`, `Control: 35.30`, `MW: 639.69 Da`, `Charge pH 7.4: +2.00`, `sigma_serum: 1.000`, `Self-Aggregation Risk: LOW`, `BBB: HIGH`).
-* **Lead Candidate 2:** `Ac-RWRWRW-NH2` — Aromatic-cationic intercalator (`Score Tau: 84.70`, `Control: 31.69`, `MW: 1086.24 Da`; requires Critical Micelle Concentration monitoring due to Trp $\pi$-$\pi$ stacking).
+* **Lead Candidate 2:** `Ac-RWRWRW-NH2` — Aromatic-cationic intercalator (`Score Tau: 84.70`, `Control: 31.69`, `MW: 1086.24 Da`; requires Critical Micelle Concentration monitoring due to Trp $\pi\text{-}\pi$ stacking).
 
 ## Repository Structure
 
