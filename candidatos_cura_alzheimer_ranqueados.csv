@@ -1,0 +1,16 @@
+sequence,description,pathogenic_score,safety_score,therapeutic_window,bbb_permeability,clinical_status
+KKKKKK,Hexa-Lysine,125.74,72.73,53.01,HIGH (CPP-like),INSUFFICIENT
+RRKRRK,Arg-Lys Alternating Cationic,125.74,72.73,53.01,HIGH (CPP-like),INSUFFICIENT
+KRKRKR,Lys-Arg Alternating Core,125.74,72.73,53.01,HIGH (CPP-like),INSUFFICIENT
+RRRR,Tetra-Arginine Minimal Core,98.38,45.37,53.01,HIGH (CPP-like),INSUFFICIENT
+PGGGQ,Endogenous Tau Flanking Barrier,60.95,7.94,53.01,MODERATE/LOW,HIGH-PRIORITY HIT
+PRPRPR,Proline-Arginine Disruptor,136.57,83.56,53.01,MODERATE/LOW,INSUFFICIENT
+PGRGRG,Pro-Gly-Arg Flexible Shield,88.31,35.3,53.01,MODERATE/LOW,HIGH-PRIORITY HIT
+GPRKPG,Pro-Gly Hinged Blocker,105.6,52.59,53.01,MODERATE/LOW,INSUFFICIENT
+RWRWRW,Arg-Trp Intercalating Peptide,84.7,31.69,53.01,MODERATE/LOW,HIGH-PRIORITY HIT
+RYRYRY,Arg-Tyr Amphipathic Blocker,84.7,31.69,53.01,MODERATE/LOW,HIGH-PRIORITY HIT
+RFRFRF,Arg-Phe Hydrophobic Competitor,84.7,31.69,53.01,MODERATE/LOW,HIGH-PRIORITY HIT
+AAAAAA,Hexa-Alanine (Inert Control),43.66,-9.35,53.01,MODERATE/LOW,INSUFFICIENT
+GGGGGG,Hexa-Glycine (Flexible Control),43.66,-9.35,53.01,MODERATE/LOW,INSUFFICIENT
+RRRRRR,Hexa-Arginine (H-ARD),86.03,49.76,36.27,HIGH (CPP-like),INSUFFICIENT
+RRRRRRRR,Octa-Arginine Dense Cluster,104.75,68.48,36.27,HIGH (CPP-like),INSUFFICIENT

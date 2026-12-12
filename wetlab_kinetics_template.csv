@@ -1,0 +1,5 @@
+time_h,tau_positive_ctrl_rfu,tau_inh_1_1_rfu,tau_inh_1_2_rfu,tau_inh_1_5_rfu,buffer_ctrl_rfu
+0,1200,1200,1200,1200,1100
+12,,,,,
+24,,,,,
+48,,,,,
