@@ -114,3 +114,12 @@ python .\analyze_tht_ic50.py --kinetics-csv wetlab_kinetics_template.csv --dose-
 The complete manuscript detailing the thermodynamic modeling, high-throughput screening, ADMET profiling, and wet-lab validation protocol is available directly in this repository:
 
 * **Full Manuscript (PDF):** [`Tau_Inhibition_Paper.pdf`](./Tau_Inhibition_Paper.pdf)
+---
+
+## 8. Open Science & License (No Patents)
+
+This research is released openly without patent restrictions so that any academic group, laboratory, or independent researcher worldwide can freely synthesize, benchmark, and build upon these candidates (`Ac-PGRGRG-NH2` and `Ac-RWRWRW-NH2`):
+
+* **Code & Data:** Released under the [MIT License](./LICENSE).
+* **Manuscript & Figures:** Released under **CC BY 4.0** (free to share and adapt with attribution).
+* **Scientific Note:** All leads reported here are *in silico* predictions awaiting experimental wet-lab validation (ThT, CD, TEM). Researchers running the benchtop protocol are welcome to open an Issue or Pull Request with raw experimental CSV results.
