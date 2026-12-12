@@ -9,7 +9,7 @@ In silico drug-discovery, ADMET profiling, and automated wet-lab kinetic analysi
 
 ## 1. Scientific Overview & Core Hypothesis
 
-Pathological aggregation of Tau into paired helical filaments (PHFs) is initiated by short hydrophobic hexapeptide cores (PHF6 and PHF6*) that interlock into cross-$\beta$ steric zippers. While pure poly-cationic peptides (e.g., $\text{Arg}_6$ / `RRRRRR`, $\text{Lys}_6$ / `KKKKKK`) can disrupt fibrillogenesis via electrostatic repulsion, they suffer from two major pharmacological drawbacks:
+Pathological aggregation of Tau into paired helical filaments (PHFs) is initiated by short hydrophobic hexapeptide cores (PHF6 and PHF6*) that interlock into cross-β steric zippers. While pure poly-cationic peptides (e.g., $\text{Arg}_6$ / `RRRRRR`, $\text{Lys}_6$ / `KKKKKK`) can disrupt fibrillogenesis via electrostatic repulsion, they suffer from two major pharmacological drawbacks:
 1. **Off-target membrane reactivity** on neutral non-pathogenic substrates.
 2. **Rapid proteolytic degradation** in human serum by endopeptidases targeting contiguous di-basic sites (`R-R`, `K-K`).
 
@@ -73,8 +73,8 @@ To bridge computational screening with benchtop validation, this repository incl
 ### Experimental Benchtop Guidelines
 1. **Fmoc SPPS Synthesis:** Synthesize `Ac-PGRGRG-NH2` (and D-enantiomeric control `d-PGRGRG`) at **>95%** purity (HPLC/MS). Terminal capping is required to prevent artificial zwitterionic end-charges.
 2. **Tau Construct & Trigger:** Use recombinant human **Tau-K18** fragment (residues 244–372) induced with low-molecular-weight heparin (1:4 molar ratio) in 10 mM low-salt sodium phosphate buffer (pH 7.4, 1 mM DTT).
-3. **ThT Assay & Self-Assembly Controls:** Filter spectroscopic-grade ThT ($20\ \mu\text{M}$) through $0.22\ \mu\text{m}$ PVDF membranes ($\lambda_{\text{ex}} = 440\text{ nm}$, $\lambda_{\text{em}} = 485\text{ nm}$, $37^\circ\text{C}$). Run inhibitor-only negative controls across $5\text{--}50\ \mu\text{M}$ to rule out micellization artifacts (especially for `Ac-RWRWRW-NH2`).
-4. **Far-UV CD & TEM:** Confirm suppression of the $218\text{ nm}$ cross-$\beta$ sheet minimum via Circular Dichroism in low-absorbance phosphate/fluoride buffer and verify fibril absence via negative-stain TEM at 48h.
+3. **ThT Assay & Self-Assembly Controls:** Filter spectroscopic-grade ThT ($20\ \mu\text{M}$) through $0.22\ \mu\text{m}$ PVDF membranes ($\lambda_{\text{ex}} = 440\text{ nm}$, $\lambda_{\text{em}} = 485\text{ nm}$, $37^\circ\text{C}$). Run inhibitor-only negative controls across 5–50 μM to rule out micellization artifacts (especially for `Ac-RWRWRW-NH2`).
+4. **Far-UV CD & TEM:** Confirm suppression of the $218\text{ nm}$ cross-β sheet minimum via Circular Dichroism in low-absorbance phosphate/fluoride buffer and verify fibril absence via negative-stain TEM at 48h.
 
 ---
 
@@ -135,7 +135,7 @@ This research is released as **Defensive Prior Art** without patents so that no 
 
 To establish verifiable **Prior Art** and guarantee byte-for-byte integrity of the manuscript, screening datasets, figures, and simulation scripts:
 
-* **Timestamp (UTC):** `2026-12-12 19:40:30 UTC`
+* **Timestamp (UTC):** `2026-12-12 19:52:05 UTC`
 * **Manuscript PDF SHA-256 (`Tau_Inhibition_Paper.pdf`):** `761b9562fe0551f2b58d5824d128d42612dc87e712975a9397b47d41efa43076`
 * **Master Manifest SHA-256 (`SHA256SUMS.txt`):** `d36f73a2d0360cbb6fa8da3914c68de437de525e8e0cec50b66c2bb95e7600a4`
 * **Full File Checksums:** [`SHA256SUMS.txt`](./SHA256SUMS.txt)
