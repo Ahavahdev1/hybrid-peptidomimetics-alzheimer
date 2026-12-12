@@ -1,29 +1,109 @@
-# MEA Biotech Alzheimer — Tau Steric Zipper Peptidomimetic Discovery
+# Hybrid Peptidomimetic Disruptors Targeting Tau Nucleation Cores in Alzheimer's Disease
 
-Computational drug-discovery, ADMET profiling, and wet-lab analysis pipeline targeting Tau amyloid nucleation motifs ($^{306}\text{VQIVYK}^{311}$ / $\text{VQIVKK}$) in Alzheimer's Disease.
+In silico drug-discovery, ADMET profiling, and automated wet-lab kinetic analysis pipeline targeting amyloidogenic steric zipper motifs ($^{306}\text{VQIVYK}^{311}$ / $\text{VQIVKK}$) of the microtubule-associated protein Tau in Alzheimer's Disease.
 
-## Key In Silico Findings
-* **Lead Candidate 1:** `Ac-PGRGRG-NH2` — Proline-Glycine-Arginine flexible $\beta$-sheet breaker (`Score Tau: 88.31`, `Control: 35.30`, `MW: 639.69 Da`, `Charge pH 7.4: +2.00`, `sigma_serum: 1.000`, `Self-Aggregation Risk: LOW`, `BBB: HIGH`).
-* **Lead Candidate 2:** `Ac-RWRWRW-NH2` — Aromatic-cationic intercalator (`Score Tau: 84.70`, `Control: 31.69`, `MW: 1086.24 Da`; requires Critical Micelle Concentration monitoring due to Trp $\pi\text{-}\pi$ stacking).
+---
 
-## Repository Structure
+## 1. Scientific Overview & Core Hypothesis
 
-### 1. In Silico Discovery & Profiling
-* `mea_alzheimer_engine.py` — Core thermodynamic free-energy, Coulombic screening, and proteolytic decay ($\sigma_{\text{serum}}$) simulator.
-* `screening_pipeline.py` — High-throughput screening across 15 peptidomimetic architectures vs. poly-alanine negative control (`AAAAAA`). Outputs `candidatos_cura_alzheimer_ranqueados.csv`.
-* `admet_profiler.py` — Physicochemical and ADMET profiler for terminal-capped peptides (`Ac-SEQ-NH2`). Outputs `admet_profile_report.csv`.
+Pathological aggregation of Tau into paired helical filaments (PHFs) is initiated by short hydrophobic hexapeptide cores (PHF6 and PHF6*) that interlock into cross-$\beta$ steric zippers. While pure poly-cationic peptides (e.g., $\text{Arg}_6$ / `RRRRRR`, $\text{Lys}_6$ / `KKKKKK`) can disrupt fibrillogenesis via electrostatic repulsion, they suffer from two major pharmacological drawbacks:
+1. **Off-target membrane reactivity** on neutral non-pathogenic substrates.
+2. **Rapid proteolytic degradation** in human serum by endopeptidases targeting contiguous di-basic sites (`R-R`, `K-K`).
+
+To overcome these limitations, we screened a focused library of **hybrid peptidomimetic architectures** combining conformational $\beta$-sheet breakers (Proline/Glycine turns), amphipathic aromatic-cationic motifs (Trp/Tyr/Phe + Arg), and N/C-terminal end-capping (`Ac-SEQ-NH2`).
+
+---
+
+## 2. High-Throughput In Silico Screening Results
+
+Each candidate was evaluated simultaneously against the pathological Tau nucleation motif and an inert poly-alanine control (`AAAAAA`) to quantify its **Therapeutic Selectivity Window** ($\Delta\text{Window}$), alongside an exponential serum stability penalty ($\sigma_{\text{serum}}$):
+
+$$\sigma_{\text{serum}} = \exp\left(-\lambda_{\text{cleave}} \cdot N_{\text{cleave}}\right) \cdot \theta_{\text{cap}}$$
+
+![High-Throughput Peptide Screening Comparison](./screening_library_comparison.png)
+*Figure 1: In silico biophysical screening comparing pathological Tau disruption efficacy (colored bars) against off-target control interaction (hatched grey bars). Candidates in green exceed efficacy thresholds while remaining safely below the off-target reactivity cutoff (40.0).*
+
+### Summary of Top Candidates & Controls
+
+| Sequence | Structural Class | Tau Score | Control Score | $\Delta$ Window | Classification |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **`PGRGRG`** | Pro-Gly-Arg Flexible Shield | **88.31** | **35.30** | **53.01** | **HIGH-PRIORITY HIT** |
+| **`RWRWRW`** | Arg-Trp Intercalating Peptide | **84.70** | **31.69** | **53.01** | **HIGH-PRIORITY HIT** |
+| `RYRYRY` | Arg-Tyr Amphipathic Blocker | 84.70 | 31.69 | 53.01 | HIGH-PRIORITY HIT |
+| `RFRFRF` | Arg-Phe Hydrophobic Competitor | 84.70 | 31.69 | 53.01 | HIGH-PRIORITY HIT |
+| `PGGGQ` | Endogenous Tau Flanking Motif | 60.95 | 7.94 | 53.01 | Priority Candidate |
+| `RRRRRR` | Hexa-Arginine (H-ARD) | 86.03 | 49.76 | 36.27 | High Charge / Moderate Window |
+| `KKKKKK` | Hexa-Lysine | 125.74 | 72.73 | 53.01 | Off-Target Liability |
+| `AAAAAA` | Neutral Control Substrate | 43.66 | -9.35 | 53.01 | Inert Reference |
+
+---
+
+## 3. In Silico ADMET & Physicochemical Profiling (`Ac-SEQ-NH2`)
+
+To prepare for Solid-Phase Peptide Synthesis (Fmoc SPPS), terminal-capped variants (`Ac-` N-terminal acetylation and `-NH2` C-terminal amidation) were evaluated at physiological pH 7.4 using Henderson-Hasselbalch charge modeling and Kyte-Doolittle hydropathy indexing (`admet_profiler.py`).
+
+| Capped Lead | MW (Da) | Charge (pH 7.4) | pI | GRAVY | $\sigma_{\text{serum}}$ | Self-Aggregation Risk | Predicted BBB Class |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
+| **`Ac-PGRGRG-NH2`** | **639.69** | **+2.00** | 14.00 | -1.967 | **1.000** | **LOW (Soluble)** | **HIGH (Adsorptive CPP)** |
+| **`Ac-RWRWRW-NH2`** | 1086.24 | +3.00 | 14.00 | -2.700 | 1.000 | MOD/HIGH (Monitor CMC) | HIGH (Adsorptive CPP) |
+| `Ac-RYRYRY-NH2` | 1017.13 | +2.99 | 11.05 | -2.900 | 1.000 | MOD/HIGH (Monitor CMC) | HIGH (Adsorptive CPP) |
+| `Ac-RFRFRF-NH2` | 969.13 | +3.00 | 14.00 | -0.850 | 1.000 | MOD/HIGH (Monitor CMC) | HIGH (Adsorptive CPP) |
+| `Ac-PRPRPR-NH2` | 818.95 | +3.00 | 14.00 | -3.050 | 1.000 | LOW (Soluble) | HIGH (Adsorptive CPP) |
+| `Ac-RRRRRR-NH2` | 996.17 | +6.00 | 14.00 | -4.500 | 0.651 | LOW (Soluble) | LOW (Needs Nano-Carrier) |
+| `Ac-KKKKKK-NH2` | 828.09 | +5.98 | 14.00 | -3.900 | 0.651 | LOW (Soluble) | LOW (Needs Nano-Carrier) |
+
+### Lead Selection Rationale
+* **Lead 1 (`Ac-PGRGRG-NH2`):** Combines low molecular weight (639.69 Da), optimal cationic charge (+2.00) for blood-brain barrier (BBB) adsorptive transport, zero contiguous di-basic cleavage sites ($\sigma_{\text{serum}} = 1.000$), and high aqueous solubility without self-aggregation risk.
+* **Lead 2 (`Ac-RWRWRW-NH2`):** Uses aromatic indole $\pi\text{-}\pi$ stacking to intercalate into hydrophobic $\beta$-sheet grooves. Because of higher hydrophobicity from three Trp residues, Critical Micelle Concentration (CMC) and peptide-alone controls must be monitored during wet-lab assays.
+
+---
+
+## 4. Wet-Lab Validation Roadmap & Automated ThT / $\text{IC}_{50}$ Pipeline
+
+To bridge computational screening with benchtop validation, this repository includes an automated fluorescence analyzer (`analyze_tht_ic50.py`) built for **Thioflavin T (ThT)** kinetic assays.
+
+> **Important Scientific Note:** The plot below (`tht_ic50_wetlab_template.png`) is a **simulated synthetic projection** generated via `--demo` mode to validate Boltzmann sigmoidal and 4PL regression convergence prior to microplate acquisition. It does **not** represent measured experimental data.
+
+![Simulated Wet-Lab ThT and 4PL IC50 Pipeline Template](./tht_ic50_wetlab_template.png)
+*Figure 2: Automated output template generated by `analyze_tht_ic50.py --demo`, demonstrating Boltzmann lag-phase kinetic fitting (Panel A) and 4-Parameter Logistic (4PL) $\text{IC}_{50}$ regression (Panel B) ready to be populated with real microplate reader CSV exports.*
+
+### Experimental Benchtop Guidelines
+1. **Fmoc SPPS Synthesis:** Synthesize `Ac-PGRGRG-NH2` (and D-enantiomeric control `d-PGRGRG`) at $>95\%$ purity (HPLC/MS). Terminal capping is required to prevent artificial zwitterionic end-charges.
+2. **Tau Construct & Trigger:** Use recombinant human **Tau-K18** fragment (residues 244–372) induced with low-molecular-weight heparin (1:4 molar ratio) in 10 mM low-salt sodium phosphate buffer (pH 7.4, 1 mM DTT).
+3. **ThT Assay & Self-Assembly Controls:** Filter spectroscopic-grade ThT ($20\ \mu\text{M}$) through $0.22\ \mu\text{m}$ PVDF membranes ($\lambda_{\text{ex}} = 440\text{ nm}$, $\lambda_{\text{em}} = 485\text{ nm}$, $37^\circ\text{C}$). Run inhibitor-only negative controls across $5\text{--}50\ \mu\text{M}$ to rule out micellization artifacts (especially for `Ac-RWRWRW-NH2`).
+4. **Far-UV CD & TEM:** Confirm suppression of the $218\text{ nm}$ cross-$\beta$ sheet minimum via Circular Dichroism in low-absorbance phosphate/fluoride buffer and verify fibril absence via negative-stain TEM at 48h.
+
+---
+
+## 5. Repository Contents
+
+### Computational Discovery Scripts
+* `mea_alzheimer_engine.py` — Core thermodynamic free-energy, Coulombic repulsion, and serum cleavage decay simulator.
+* `screening_pipeline.py` — High-throughput screening across 15 peptide architectures. Exports `candidatos_cura_alzheimer_ranqueados.csv` and `candidatos_screening.json`.
+* `admet_profiler.py` — Physicochemical & ADMET profiler for `Ac-SEQ-NH2` peptides. Exports `admet_profile_report.csv` and `admet_profile_report.json`.
 * `plot_library_comparison.py` — Generates `screening_library_comparison.png` (300 DPI).
 
-### 2. Wet-Lab Data Analysis Pipeline (Post-Assay Tools)
-* `analyze_tht_ic50.py` — Automated Boltzmann sigmoidal kinetics and 4PL $\text{IC}_{50}$ curve-fitter for raw Thioflavin T (ThT) microplate exports.
-  * `--export-templates`: Creates blank CSV templates (`wetlab_kinetics_template.csv` & `wetlab_dose_response_template.csv`).
-  * `--demo`: Generates `tht_ic50_wetlab_template.png` (synthetic benchmark projection only; **not** measured experimental data).
-  * `--kinetics-csv` / `--dose-csv`: Processes real wet-lab CSV measurements and outputs `experimental_tht_4pl_curve.png`.
+### Wet-Lab Analysis Tools
+* `analyze_tht_ic50.py` — Fits Boltzmann sigmoidal kinetics ($t_{1/2}$, lag extension, $R^2$) and 4PL dose-response curves ($\text{IC}_{50}$, Hill slope, residual aggregation, $R^2$).
+* `wetlab_kinetics_template.csv` & `wetlab_dose_response_template.csv` — Blank microplate templates generated via `--export-templates`.
 
-## Quick Start (PowerShell)
+---
+
+## 6. Quick Start (PowerShell / CLI)
+
 ```powershell
+# 1. Install dependencies
 pip install -r requirements.txt
+
+# 2. Run in silico screening, ADMET profiling, and plot generation
 python .\screening_pipeline.py
 python .\admet_profiler.py
 python .\plot_library_comparison.py
+
+# 3. Preview wet-lab pipeline (simulated benchmark) and generate blank CSV templates
 python .\analyze_tht_ic50.py --demo
+python .\analyze_tht_ic50.py --export-templates
+
+# 4. Run on REAL microplate CSV data once experimental results are acquired
+python .\analyze_tht_ic50.py --kinetics-csv wetlab_kinetics_template.csv --dose-csv wetlab_dose_response_template.csv
+```
