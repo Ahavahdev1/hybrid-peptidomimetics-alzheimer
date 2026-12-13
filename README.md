@@ -156,9 +156,9 @@ To maintain complete legal transparency and safeguard the humanitarian mission o
 
 To establish verifiable **Prior Art** and guarantee byte-for-byte integrity of the manuscript, screening datasets, figures, and simulation scripts:
 
-* **Timestamp (UTC):** `2026-12-13 12:12:23 UTC`
-* **Manuscript PDF SHA-256 (`Tau_Inhibition_Paper.pdf`):** `761b9562fe0551f2b58d5824d128d42612dc87e712975a9397b47d41efa43076`
-* **Master Manifest SHA-256 (`SHA256SUMS.txt`):** `d187a8a99229810b1c6face377d47c0138697695bc8b2950b60c3e42f36831e4`
+* **Timestamp (UTC):** `2026-12-13 12:27:30 UTC`
+* **Manuscript PDF SHA-256 (`Tau_Inhibition_Paper.pdf`):** `2e383ff70ba12138e524450ab426baca36e9896093c40224cffe5b5f922104d7`
+* **Master Manifest SHA-256 (`SHA256SUMS.txt`):** `360f29f7da50a3fd0dfa09af13d27aaf2b3fb51fc88dc78d24506fc3aaa8c6d7`
 * **Full File Checksums:** [`SHA256SUMS.txt`](./SHA256SUMS.txt)
 
 ### Verify Integrity Locally

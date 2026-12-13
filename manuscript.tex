@@ -23,7 +23,7 @@
 
 \author{
     \textbf{Bruno Loureiro Desidera}\thanks{Computational screening engine: MEA Biotech In Silico Platform.} \\
-    \textit{Independent Computational Biophysics Research — Brazil}
+    \textit{Independent Computational Biophysics Research --- Brazil}
 }
 
 \date{\today}
@@ -33,7 +33,7 @@
 \maketitle
 
 \begin{abstract}
-Targeting primary nucleation centers in the microtubule-associated protein Tau represents a major therapeutic avenue against Alzheimer's Disease and related tauopathies. Here, we present a high-throughput computational screening and ADMET profiling pipeline assessing synthetic peptide architectures against the pathological steric zipper nucleation core (${}^{306}\text{VQIVYK}/\text{VQIVKK}$) contrasted with healthy poly-alanine controls (\texttt{AAAAAA}). Our analysis revealed that while dense poly-cationic scaffolds ($\text{Arg}_6$ / \texttt{RRRRRR}) exhibit notable disruptive power, they suffer from off-target reactivity and proteolytic liabilities. In contrast, structural-hybrid architectures combining conformational $\beta$-sheet disruption (Proline/Glycine) and amphipathic motifs (\texttt{PGRGRG} and \texttt{RWRWRW}) achieve an optimal therapeutic window. Specifically, \texttt{Ac-PGRGRG-NH$_2$} achieved a pathogenic disruption score of $88.31$ alongside a low off-target score ($35.30$), optimal molecular weight ($639.69\text{ Da}$), full proteolytic shielding against di-basic cleavage ($\sigma_{\text{serum}} = 1.000$), high predicted adsorptive blood-brain barrier (BBB) permeability, and low self-aggregation risk. These candidates emerge as high-priority leads for pre-clinical in vitro validation and are released openly without patent restrictions.
+Targeting primary nucleation centers in the microtubule-associated protein Tau represents a major therapeutic avenue against Alzheimer's Disease and related tauopathies. Here, we present a high-throughput computational screening and ADMET profiling pipeline assessing synthetic peptide architectures against the pathological steric zipper nucleation core (${}^{306}\text{VQIVYK}/\text{VQIVKK}$) contrasted with healthy poly-alanine controls (\texttt{AAAAAA}). Our analysis revealed that while dense poly-cationic scaffolds ($\text{Arg}_6$ / \texttt{RRRRRR}, $\text{Lys}_6$ / \texttt{KKKKKK}) exhibit electrostatic disruption, they suffer from severe off-target membrane reactivity (yielding a negative therapeutic window of $-7.64$ for \texttt{KKKKKK}) and proteolytic liabilities. In contrast, structural-hybrid architectures combining conformational $\beta$-sheet disruption (Proline/Glycine) and amphipathic motifs (\texttt{PGRGRG} and \texttt{RWRWRW}) achieve optimal selectivity. Specifically, \texttt{Ac-PGRGRG-NH$_2$} ranked first in therapeutic selectivity window ($\Delta = 58.53$), achieving a pathogenic disruption score of $79.73$ alongside a low off-target score ($21.20$), optimal molecular weight ($639.69\text{ Da}$), full proteolytic shielding against di-basic cleavage ($\sigma_{\text{serum}} = 1.000$), high predicted adsorptive blood-brain barrier (BBB) permeability, and low self-aggregation risk. These candidates emerge as high-priority leads for pre-clinical in vitro validation and are released openly without patent restrictions.
 \end{abstract}
 
 \section*{Dedication}
@@ -45,7 +45,7 @@ Targeting primary nucleation centers in the microtubule-associated protein Tau r
 \section{Introduction}
 Filamentous aggregation of the microtubule-associated protein Tau into paired helical filaments (PHFs) is driven by short hexapeptide motifs located within its microtubule-binding repeats, notably $^{275}\text{VQIINK}^{280}$ (PHF6$^*$) and $^{306}\text{VQIVYK}^{311}$ (PHF6) \cite{vonBergen2000}. These motifs interlock into insoluble steric zippers with dry cross-$\beta$ spines \cite{sawaya2007}.
 
-Early-generation small-molecule inhibitors often lack sequence selectivity, whereas pure poly-cationic peptides face rapid serum proteolytic degradation and non-specific membrane toxicity. To address this challenge, we deployed a rational in silico screening and pharmacokinetic profiling engine across diverse peptidomimetic classes—pure cationics, proline-directed $\beta$-sheet breakers, and aromatic-cationic intercalators—to balance core destabilization energy against systemic off-target safety \cite{seidler2018}.
+Early-generation small-molecule inhibitors often lack sequence selectivity, whereas pure poly-cationic peptides face rapid serum proteolytic degradation and non-specific membrane toxicity. To address this challenge, we deployed a rational in silico screening and pharmacokinetic profiling engine across diverse peptidomimetic classes---pure cationics, proline-directed $\beta$-sheet breakers, and aromatic-cationic intercalators---to balance core destabilization energy against systemic off-target safety \cite{seidler2018}.
 
 \section{Computational Methodology}
 \subsection{Free-Energy and Conformational Mapping}
@@ -55,21 +55,21 @@ Target aggregation propensity was modeled via hydropathic free-energy minimizati
 \end{equation}
 where $\Delta G_{\text{target}}$ denotes core conformational free energy and $L_{\text{seq}}$ represents sequence length.
 
-\subsection{Biophysical Efficacy and Proteolytic Penalty Scoring}
-Disruption scoring incorporates electrostatic repulsion ($\rho_c$), conformational entropy disruption via proline hinges ($n_{\text{Pro}}$), and specific steric anchoring:
+\subsection{Target-Coupled Efficacy and Off-Target Toxicity Scoring}
+Disruption scoring decouples specific steric zipper destabilization (on targets containing hydrophobic/aromatic anchors \texttt{V, I, Y, F}) from non-specific membrane partitioning (on inert \texttt{AAAAAA} controls). For pathogenic Tau cores, the adjusted score integrates bidentate arginine/lysine electrostatics, saturating proline $\beta$-breaking plus glycine torsional flexibility, and residue-resolved $\pi$-$\pi$ intercalation ($\text{Trp} > \text{Tyr} > \text{Phe}$):
 \begin{equation}
-    \Phi_{\text{adjusted}} = \left[ |\Delta G_{\text{target}}| \cdot \alpha + (\rho_c \cdot \kappa_{\text{es}}) + (n_{\text{Pro}} \cdot \kappa_{\text{pro}}) + \Delta E_{\text{spec}} \right] \cdot \sigma_{\text{serum}}
+    \Phi_{\text{Tau}} = \left[ E_{\text{base}} + E_{\text{elec}}(R,K) + E_{\text{conf}}(P,G) + E_{\pi\text{-}\pi}(W,Y,F) \right] \cdot \sigma_{\text{serum}}
 \end{equation}
-where $\kappa_{\text{es}} = 14.4\text{ kcal}\cdot\text{\AA}/\text{mol}$ and $\kappa_{\text{pro}} = 18.2\text{ kcal/mol}$ represent Coulombic screening and steric hindrance against $\beta$-pleated sheets, respectively.
+where $E_{\text{conf}} = 16.0\left(1 - e^{-0.85 n_P}\right) + 4.8 n_G$ captures saturating Proline turns and Glycine hinge flexibility, and $E_{\pi\text{-}\pi} = 7.8 n_W + 6.1 n_Y + 4.6 n_F$ accounts for indole, phenolic, and benzyl steric volumes. Conversely, off-target reactivity $\Phi_{\text{Ctrl}}$ models non-specific cationic membrane binding (penalizing Lysine cytotoxicity $11.5 n_K > 8.0 n_R$) and hydrophobic membrane insertion ($3.6 n_W + 3.1 n_F + 2.1 n_Y$).
 
-To reflect realistic plasma survival against serine endopeptidases (such as trypsin and plasmin that cleave adjacent basic dimers), the serum stability factor $\sigma_{\text{serum}}$ is formulated as an exponential survival decay:
+Following Keil's cleavage rule, the serum stability factor $\sigma_{\text{serum}}$ models exponential decay across unprotected contiguous di-basic sites (\texttt{R-R}, \texttt{R-K}, \texttt{K-K}):
 \begin{equation}
     \sigma_{\text{serum}} = \exp\left(-\lambda_{\text{cleave}} \cdot N_{\text{cleave}}\right) \cdot \theta_{\text{cap}}
 \end{equation}
-where $N_{\text{cleave}}$ denotes contiguous di-basic cleavage sites (\texttt{R-R}, \texttt{R-K}, \texttt{K-K}), $\lambda_{\text{cleave}} \approx 0.086\text{ site}^{-1}$ represents empirical proteolytic susceptibility, and $\theta_{\text{cap}}$ accounts for terminal protection ($\theta_{\text{cap}} = 1.0$ for N-acetylated and C-amidated termini).
+with $\lambda_{\text{cleave}} \approx 0.086\text{ site}^{-1}$ and $\theta_{\text{cap}} = 1.0$ for N-acetylated and C-amidated termini.
 
 \section{Results and High-Throughput Screening}
-A focused synthetic library of 15 candidate peptides spanning four distinct biochemical classes was screened in parallel against the pathogenic Tau core and the inert neutral control substrate (\texttt{AAAAAA}).
+A focused synthetic library of 15 candidate peptides spanning four distinct biochemical classes was screened in parallel against the pathogenic Tau core (\texttt{VQIVKK}) and the inert neutral control substrate (\texttt{AAAAAA}).
 
 \begin{table}[H]
 \centering
@@ -79,15 +79,16 @@ A focused synthetic library of 15 candidate peptides spanning four distinct bioc
 \toprule
 \textbf{Sequence} & \textbf{Structural Class} & \textbf{Score (Tau)} & \textbf{Score (Ctrl)} & \textbf{$\Delta$ Win.} & \textbf{Hit Classification} \\
 \midrule
-\texttt{PGRGRG}   & Pro-Gly-Arg Flexible Shield    & \textbf{88.31} & \textbf{35.30} & \textbf{53.01} & \textbf{HIGH-PRIORITY HIT} \\
-\texttt{RWRWRW}   & Arg-Trp Intercalating Peptide  & \textbf{84.70} & \textbf{31.69} & \textbf{53.01} & \textbf{HIGH-PRIORITY HIT} \\
-\texttt{RYRYRY}   & Arg-Tyr Amphipathic Blocker    & \textbf{84.70} & \textbf{31.69} & \textbf{53.01} & \textbf{HIGH-PRIORITY HIT} \\
-\texttt{RFRFRF}   & Arg-Phe Hydrophobic Competitor & \textbf{84.70} & \textbf{31.69} & \textbf{53.01} & \textbf{HIGH-PRIORITY HIT} \\
-\texttt{PGGGQ}    & Endogenous Flanking Motif      & 60.95          & 7.94           & 53.01          & Priority Candidate \\
+\texttt{PGRGRG}   & Pro-Gly-Arg Flexible Shield    & \textbf{79.73} & \textbf{21.20} & \textbf{58.53} & \textbf{HIGH-PRIORITY HIT (\#1)} \\
+\texttt{RWRWRW}   & Arg-Trp Intercalating Peptide  & \textbf{92.76} & \textbf{37.30} & \textbf{55.46} & \textbf{HIGH-PRIORITY HIT} \\
+\texttt{RYRYRY}   & Arg-Tyr Amphipathic Blocker    & \textbf{87.66} & \textbf{32.80} & \textbf{54.86} & \textbf{HIGH-PRIORITY HIT} \\
+\texttt{PRPRPR}   & Pro-Arg Rigid Disruptor        & \textbf{84.11} & \textbf{30.10} & \textbf{54.01} & \textbf{HIGH-PRIORITY HIT} \\
+\texttt{RFRFRF}   & Arg-Phe Hydrophobic Competitor & \textbf{83.16} & \textbf{35.80} & \textbf{47.36} & \textbf{HIGH-PRIORITY HIT} \\
+\texttt{PGGGQ}    & Endogenous Flanking Motif      & 53.33          & 5.20           & 48.13          & Sub-Threshold / Safe \\
 \midrule
-\texttt{RRRRRR}   & Hexa-Arginine (H-ARD)          & 86.03          & 49.76          & 36.27          & High Charge / Mod. Window \\
-\texttt{KKKKKK}   & Hexa-Lysine                    & 125.74         & 72.73          & 53.01          & Off-Target Liability \\
-\texttt{AAAAAA}   & Neutral Control Substrate      & 43.66          & -9.35          & 53.01          & Inert Reference \\
+\texttt{RRRRRR}   & Hexa-Arginine (H-ARD)          & 70.88          & 50.50          & 20.38          & Off-Target Liability \\
+\texttt{KKKKKK}   & Hexa-Lysine                    & 63.86          & 71.50          & -7.64          & Off-Target Cytotoxicity \\
+\texttt{AAAAAA}   & Neutral Control Substrate      & 29.76          & 2.50           & 27.26          & Inert Reference \\
 \bottomrule
 \end{tabular}
 \caption{Screening library performance: evaluation of therapeutic disruption versus off-target safety.}
@@ -96,13 +97,13 @@ A focused synthetic library of 15 candidate peptides spanning four distinct bioc
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{screening_library_comparison.png}
-    \caption{Comparative biophysical screening of candidate peptidomimetics: Pathological Tau nucleation disruption efficacy (colored bars) versus off-target control interaction (hatched grey bars). The red dashed line denotes the empirical safety threshold ($40.0$). High-priority hits (\texttt{PGRGRG} and \texttt{RWRWRW}) exhibit robust disruption with negligible off-target liabilities.}
+    \includegraphics[width=0.95\textwidth]{screening_library_comparison.png}
+    \caption{Comparative biophysical screening of candidate peptidomimetics: Pathological Tau nucleation disruption efficacy (colored bars) versus off-target control interaction (hatched grey bars). The red dashed line denotes the empirical safety threshold ($40.0$). High-priority hits (\texttt{PGRGRG} and \texttt{RWRWRW}) exhibit robust disruption with controlled off-target profiles.}
     \label{fig:screening}
 \end{figure}
 
 \subsection{In Silico ADMET and Physicochemical Profiling}
-To evaluate drug-likeness, blood-brain barrier (BBB) penetrability, and experimental handleability prior to solid-phase synthesis, terminal-capped peptidomimetics (\texttt{Ac-SEQ-NH$_2$}) were subjected to physicochemical ADMET profiling using Henderson-Hasselbalch charge modeling at pH $7.4$ and Kyte-Doolittle hydropathy indexing (Table~\ref{tab:admet}).
+To evaluate drug-likeness, blood-brain barrier (BBB) penetrability, and experimental handleability prior to solid-phase synthesis, terminal-capped peptidomimetics (\texttt{Ac-SEQ-NH$_2$}) were subjected to physicochemical ADMET profiling using Henderson-Hasselbalch charge modeling at pH $7.4$ and Kyte-Doolittle hydropathy indexing (Table~\ref{tab:admet}). Note that due to C-terminal amidation removing the ionizable carboxyl moiety, purely basic capped peptides lacking acidic side chains (\texttt{D, E, C, Y}) remain cationic across the aqueous pH scale and are accurately denoted by their basic $\text{p}K_a$ bounds ($>12.0$ for Arg-rich, $>10.0$ for Lys-rich).
 
 \begin{table}[H]
 \centering
@@ -112,15 +113,15 @@ To evaluate drug-likeness, blood-brain barrier (BBB) penetrability, and experime
 \toprule
 \textbf{Capped Lead} & \textbf{MW (Da)} & \textbf{$Q_{7.4}$} & \textbf{pI} & \textbf{GRAVY} & \textbf{$\sigma_{\text{serum}}$} & \textbf{Self-Agg. Risk} & \textbf{BBB Class} \\
 \midrule
-\texttt{Ac-PGRGRG-NH$_2$} & \textbf{639.69} & \textbf{+2.00} & 14.00 & -1.967 & \textbf{1.000} & \textbf{LOW (Soluble)} & \textbf{HIGH (CPP)} \\
-\texttt{Ac-RWRWRW-NH$_2$} & 1086.24 & +3.00 & 14.00 & -2.700 & 1.000 & MOD/HIGH (CMC) & HIGH (CPP) \\
-\texttt{Ac-RYRYRY-NH$_2$} & 1017.13 & +2.99 & 11.05 & -2.900 & 1.000 & MOD/HIGH (CMC) & HIGH (CPP) \\
-\texttt{Ac-RFRFRF-NH$_2$} & 969.13  & +3.00 & 14.00 & -0.850 & 1.000 & MOD/HIGH (CMC) & HIGH (CPP) \\
-\texttt{Ac-PRPRPR-NH$_2$} & 818.95  & +3.00 & 14.00 & -3.050 & 1.000 & LOW (Soluble) & HIGH (CPP) \\
+\texttt{Ac-PGRGRG-NH$_2$} & \textbf{639.69} & \textbf{+2.00} & $>$12.0 & -1.967 & \textbf{1.000} & \textbf{LOW (Soluble)} & \textbf{HIGH (CPP)} \\
+\texttt{Ac-RWRWRW-NH$_2$} & 1086.24 & +3.00 & $>$12.0 & -2.700 & 1.000 & MOD/HIGH (CMC) & HIGH (CPP) \\
+\texttt{Ac-RYRYRY-NH$_2$} & 1017.13 & +2.99 & 11.05   & -2.900 & 1.000 & MOD/HIGH (CMC) & HIGH (CPP) \\
+\texttt{Ac-RFRFRF-NH$_2$} & 969.13  & +3.00 & $>$12.0 & -0.850 & 1.000 & MOD/HIGH (CMC) & HIGH (CPP) \\
+\texttt{Ac-PRPRPR-NH$_2$} & 818.95  & +3.00 & $>$12.0 & -3.050 & 1.000 & LOW (Soluble) & HIGH (CPP) \\
 \midrule
-\texttt{Ac-PGGGQ-NH$_2$}  & 455.44  & 0.00  & N/A   & -1.260 & 1.000 & LOW (Soluble) & LOW (Carrier req.) \\
-\texttt{Ac-RRRRRR-NH$_2$} & 996.17  & +6.00 & 14.00 & -4.500 & 0.651 & LOW (Soluble) & LOW (Carrier req.) \\
-\texttt{Ac-KKKKKK-NH$_2$} & 828.09  & +5.98 & 14.00 & -3.900 & 0.651 & LOW (Soluble) & LOW (Carrier req.) \\
+\texttt{Ac-PGGGQ-NH$_2$}  & 455.44  & 0.00  & N/A     & -1.260 & 1.000 & LOW (Soluble) & LOW (Carrier req.) \\
+\texttt{Ac-RRRRRR-NH$_2$} & 996.17  & +6.00 & $>$12.0 & -4.500 & 0.651 & LOW (Soluble) & LOW (Carrier req.) \\
+\texttt{Ac-KKKKKK-NH$_2$} & 828.09  & +5.98 & $>$10.0 & -3.900 & 0.651 & LOW (Soluble) & LOW (Carrier req.) \\
 \bottomrule
 \end{tabular}
 \caption{Calculated ADMET and physicochemical parameters of capped peptidomimetic candidates at physiological pH $7.4$.}
@@ -128,9 +129,9 @@ To evaluate drug-likeness, blood-brain barrier (BBB) penetrability, and experime
 \end{table}
 
 \subsection{Mechanistic Discussion}
-As shown in Tables~\ref{tab:screening} and~\ref{tab:admet}, pure cationic scaffolds (\texttt{KKKKKK}, \texttt{RRRRRR}) suffer from elevated non-specific binding scores on neutral controls ($>49$) and rapid proteolytic degradation ($\sigma_{\text{serum}} = 0.651$). 
+As shown in Tables~\ref{tab:screening} and~\ref{tab:admet}, pure cationic scaffolds (\texttt{KKKKKK}, \texttt{RRRRRR}) suffer from severe non-specific membrane reactivity on neutral controls ($>50$, yielding a negative window of $-7.64$ for \texttt{KKKKKK}) and rapid proteolytic degradation ($\sigma_{\text{serum}} = 0.651$). 
 
-Conversely, \texttt{Ac-PGRGRG-NH$_2$} displays an optimal molecular weight ($639.69\text{ Da}$), a balanced cationic charge ($+2.00$), complete proteolytic protection against di-basic cleavage ($\sigma_{\text{serum}} = 1.000$), high predicted adsorptive BBB permeability, and low intrinsic self-aggregation risk. Aromatic-rich candidates (\texttt{Ac-RWRWRW-NH$_2$}) achieve competitive disruption via $\pi$-$\pi$ cleft insertion, though they require critical micelle concentration (CMC) monitoring during wet-lab assays due to indole stacking propensity.
+Conversely, \texttt{Ac-PGRGRG-NH$_2$} displays the top therapeutic selectivity window ($\Delta = 58.53$), an optimal molecular weight ($639.69\text{ Da}$), a balanced cationic charge ($+2.00$), complete proteolytic protection against di-basic cleavage ($\sigma_{\text{serum}} = 1.000$), high predicted adsorptive BBB permeability, and low intrinsic self-aggregation risk. Aromatic-rich candidates (\texttt{Ac-RWRWRW-NH$_2$}, \texttt{Ac-RYRYRY-NH$_2$}, \texttt{Ac-RFRFRF-NH$_2$}) exhibit stratified Tau disruption ($92.76 > 87.66 > 83.16$) reflecting indole, phenolic, and benzyl $\pi$-$\pi$ stacking mechanics, though Trp-rich scaffolds require critical micelle concentration (CMC) monitoring during wet-lab assays.
 
 \section{Translational Roadmap and Experimental Wet-Lab Protocol}
 To rigorously validate computational leads while mitigating known biophysical artifacts, we outline the optimized experimental protocol for future wet-lab execution:
@@ -156,8 +157,11 @@ To rigorously validate computational leads while mitigating known biophysical ar
     \label{fig:wetlab_pipeline}
 \end{figure}
 
+\section{Intellectual Property Governance and Open Science}
+All Tau-targeting peptidomimetic sequences and datasets reported in this manuscript are released as \textbf{Defensive Prior Art} under \textbf{CC BY-NC-SA 4.0} with \textbf{0\% royalties} for humanitarian, academic, and non-profit patient access. Distinctly, new custom therapeutic leads generated commercially for enterprise partners via the proprietary MEA Drug Discovery platform operate under a separate 1.5\% commercial royalty framework that funds open-science infrastructure.
+
 \section{Conclusion}
-Our high-throughput in silico screening and ADMET pipeline demonstrates that hybrid peptidomimetics combining $\beta$-sheet breaker elements with balanced electrostatic repulsion (\texttt{Ac-PGRGRG-NH$_2$}) provide superior therapeutic specificity, serum stability, and BBB compatibility over dense homopolymeric cations. This framework establishes a rigorous theoretical and experimental roadmap for pre-clinical development against Tau-driven neurodegeneration.
+Our high-throughput in silico screening and ADMET pipeline demonstrates that hybrid peptidomimetics combining $\beta$-sheet breaker elements with balanced electrostatic repulsion (\texttt{Ac-PGRGRG-NH$_2$}) provide superior therapeutic selectivity ($\Delta = 58.53$), serum stability, and BBB compatibility over dense homopolymeric cations. This framework establishes a rigorous theoretical and experimental roadmap for pre-clinical development against Tau-driven neurodegeneration.
 
 \begin{thebibliography}{99}
 
