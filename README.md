@@ -110,6 +110,7 @@ python .\analyze_tht_ic50.py --export-templates
 # 4. Run on REAL microplate CSV data once experimental results are acquired
 python .\analyze_tht_ic50.py --kinetics-csv wetlab_kinetics_template.csv --dose-csv wetlab_dose_response_template.csv
 ```
+
 ---
 
 ## 7. Scientific Manuscript (Full PDF)
@@ -118,6 +119,7 @@ The complete manuscript detailing the thermodynamic modeling, high-throughput sc
 
 * **Full Manuscript (PDF):** [`Tau_Inhibition_Paper.pdf`](./Tau_Inhibition_Paper.pdf)
 * **LaTeX Source:** [`manuscript.tex`](./manuscript.tex)
+
 ---
 
 ## 8. Intellectual Property Governance, Open Science & Commercial Distinction
@@ -143,9 +145,12 @@ To maintain complete legal transparency and safeguard the humanitarian mission o
 ### ⚖️ Intellectual Property Summary
 
 | Asset / Discovery | Legal Status | Patentability | Royalties |
-|---|:---:|:---:|:---:|
-| **Tau Inhibitor Leads (This Repository)** | Public Domain Dedication / CC BY-NC-SA 4.0 | ❌ No (Defensive Prior Art) | **0% (Free & Open)** |
+| :--- | :---: | :---: | :---: |
+| **Tau Inhibitor Leads (This Repository)** | CC BY-NC-SA 4.0 (Defensive Prior Art) | ❌ No (Defensive Prior Art) | **0% (Free & Open)** |
 | **New Custom Leads Generated via MEA Platform** | Commercial Enterprise License | ✅ Yes (By Commercial Client) | **1.5% (MEA Royalty)** |
+
+---
+
 ## 9. Cryptographic Integrity & Timestamp Proof (SHA-256)
 
 To establish verifiable **Prior Art** and guarantee byte-for-byte integrity of the manuscript, screening datasets, figures, and simulation scripts:
