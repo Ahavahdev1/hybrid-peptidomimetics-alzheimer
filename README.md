@@ -30,14 +30,15 @@ $$\sigma_{\text{serum}} = \exp\left(-\lambda_{\text{cleave}} \cdot N_{\text{clea
 
 | Sequence | Structural Class | Tau Score | Control Score | $\Delta$ Window | Classification |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **`PGRGRG`** | Pro-Gly-Arg Flexible Shield | **88.31** | **35.30** | **53.01** | **HIGH-PRIORITY HIT** |
-| **`RWRWRW`** | Arg-Trp Intercalating Peptide | **84.70** | **31.69** | **53.01** | **HIGH-PRIORITY HIT** |
-| `RYRYRY` | Arg-Tyr Amphipathic Blocker | 84.70 | 31.69 | 53.01 | HIGH-PRIORITY HIT |
-| `RFRFRF` | Arg-Phe Hydrophobic Competitor | 84.70 | 31.69 | 53.01 | HIGH-PRIORITY HIT |
-| `PGGGQ` | Endogenous Tau Flanking Motif | 60.95 | 7.94 | 53.01 | Priority Candidate |
-| `RRRRRR` | Hexa-Arginine (H-ARD) | 86.03 | 49.76 | 36.27 | High Charge / Moderate Window |
-| `KKKKKK` | Hexa-Lysine | 125.74 | 72.73 | 53.01 | Off-Target Liability |
-| `AAAAAA` | Neutral Control Substrate | 43.66 | -9.35 | 53.01 | Inert Reference |
+| **`PGRGRG`** | Pro-Gly-Arg Flexible Shield | **79.73** | **21.20** | **58.53** | **HIGH-PRIORITY HIT (Rank #1)** |
+| **`RWRWRW`** | Arg-Trp Intercalating Peptide | **92.76** | **37.30** | **55.46** | **HIGH-PRIORITY HIT** |
+| `RYRYRY` | Arg-Tyr Amphipathic Blocker | 87.66 | 32.80 | 54.86 | HIGH-PRIORITY HIT |
+| `PRPRPR` | Pro-Arg Rigid Disruptor | 84.11 | 30.10 | 54.01 | HIGH-PRIORITY HIT |
+| `RFRFRF` | Arg-Phe Hydrophobic Competitor | 83.16 | 35.80 | 47.36 | HIGH-PRIORITY HIT |
+| `PGGGQ` | Endogenous Tau Flanking Motif | 53.33 | 5.20 | 48.13 | Sub-Threshold / Safe Control |
+| `RRRRRR` | Hexa-Arginine (H-ARD) | 70.88 | 50.50 | 20.38 | Off-Target Liability |
+| `KKKKKK` | Hexa-Lysine | 63.86 | 71.50 | -7.64 | Off-Target Cytotoxicity |
+| `AAAAAA` | Neutral Control Substrate | 29.76 | 2.50 | 27.26 | Inert Reference |
 
 ---
 
@@ -47,13 +48,13 @@ To prepare for Solid-Phase Peptide Synthesis (Fmoc SPPS), terminal-capped varian
 
 | Capped Lead | MW (Da) | Charge (pH 7.4) | pI | GRAVY | $\sigma_{\text{serum}}$ | Self-Aggregation Risk | Predicted BBB Class |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
-| **`Ac-PGRGRG-NH2`** | **639.69** | **+2.00** | 14.00 | -1.967 | **1.000** | **LOW (Soluble)** | **HIGH (Adsorptive CPP)** |
-| **`Ac-RWRWRW-NH2`** | 1086.24 | +3.00 | 14.00 | -2.700 | 1.000 | MOD/HIGH (Monitor CMC) | HIGH (Adsorptive CPP) |
+| **`Ac-PGRGRG-NH2`** | **639.69** | **+2.00** | >12.0 | -1.967 | **1.000** | **LOW (Soluble)** | **HIGH (Adsorptive CPP)** |
+| **`Ac-RWRWRW-NH2`** | 1086.24 | +3.00 | >12.0 | -2.700 | 1.000 | MOD/HIGH (Monitor CMC) | HIGH (Adsorptive CPP) |
 | `Ac-RYRYRY-NH2` | 1017.13 | +2.99 | 11.05 | -2.900 | 1.000 | MOD/HIGH (Monitor CMC) | HIGH (Adsorptive CPP) |
-| `Ac-RFRFRF-NH2` | 969.13 | +3.00 | 14.00 | -0.850 | 1.000 | MOD/HIGH (Monitor CMC) | HIGH (Adsorptive CPP) |
-| `Ac-PRPRPR-NH2` | 818.95 | +3.00 | 14.00 | -3.050 | 1.000 | LOW (Soluble) | HIGH (Adsorptive CPP) |
-| `Ac-RRRRRR-NH2` | 996.17 | +6.00 | 14.00 | -4.500 | 0.651 | LOW (Soluble) | LOW (Needs Nano-Carrier) |
-| `Ac-KKKKKK-NH2` | 828.09 | +5.98 | 14.00 | -3.900 | 0.651 | LOW (Soluble) | LOW (Needs Nano-Carrier) |
+| `Ac-RFRFRF-NH2` | 969.13 | +3.00 | >12.0 | -0.850 | 1.000 | MOD/HIGH (Monitor CMC) | HIGH (Adsorptive CPP) |
+| `Ac-PRPRPR-NH2` | 818.95 | +3.00 | >12.0 | -3.050 | 1.000 | LOW (Soluble) | HIGH (Adsorptive CPP) |
+| `Ac-RRRRRR-NH2` | 996.17 | +6.00 | >12.0 | -4.500 | 0.651 | LOW (Soluble) | LOW (Needs Nano-Carrier) |
+| `Ac-KKKKKK-NH2` | 828.09 | +5.98 | >10.0 | -3.900 | 0.651 | LOW (Soluble) | LOW (Needs Nano-Carrier) |
 
 ### Lead Selection Rationale
 * **Lead 1 (`Ac-PGRGRG-NH2`):** Combines low molecular weight (639.69 Da), optimal cationic charge (+2.00) for blood-brain barrier (BBB) adsorptive transport, zero contiguous di-basic cleavage sites ($\sigma_{\text{serum}} = 1.000$), and high aqueous solubility without self-aggregation risk.
@@ -81,7 +82,7 @@ To bridge computational screening with benchtop validation, this repository incl
 ## 5. Repository Contents
 
 ### Computational Discovery Scripts
-* `mea_alzheimer_engine.py` — Core thermodynamic free-energy, Coulombic repulsion, and serum cleavage decay simulator.
+* `mea_alzheimer_engine.py` — Core thermodynamic free-energy, Coulombic repulsion, aromatic $\pi$-$\pi$ stacking, and Keil-rule serum cleavage decay simulator.
 * `screening_pipeline.py` — High-throughput screening across 15 peptide architectures. Exports `candidatos_cura_alzheimer_ranqueados.csv` and `candidatos_screening.json`.
 * `admet_profiler.py` — Physicochemical & ADMET profiler for `Ac-SEQ-NH2` peptides. Exports `admet_profile_report.csv` and `admet_profile_report.json`.
 * `plot_library_comparison.py` — Generates `screening_library_comparison.png` (300 DPI).
@@ -155,9 +156,9 @@ To maintain complete legal transparency and safeguard the humanitarian mission o
 
 To establish verifiable **Prior Art** and guarantee byte-for-byte integrity of the manuscript, screening datasets, figures, and simulation scripts:
 
-* **Timestamp (UTC):** `2026-12-12 19:52:05 UTC`
+* **Timestamp (UTC):** `2026-12-13 12:12:23 UTC`
 * **Manuscript PDF SHA-256 (`Tau_Inhibition_Paper.pdf`):** `761b9562fe0551f2b58d5824d128d42612dc87e712975a9397b47d41efa43076`
-* **Master Manifest SHA-256 (`SHA256SUMS.txt`):** `d36f73a2d0360cbb6fa8da3914c68de437de525e8e0cec50b66c2bb95e7600a4`
+* **Master Manifest SHA-256 (`SHA256SUMS.txt`):** `d187a8a99229810b1c6face377d47c0138697695bc8b2950b60c3e42f36831e4`
 * **Full File Checksums:** [`SHA256SUMS.txt`](./SHA256SUMS.txt)
 
 ### Verify Integrity Locally

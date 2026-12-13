@@ -1,137 +1,137 @@
 [
     {
-        "sequence": "KKKKKK",
-        "description": "Hexa-Lysine",
-        "pathogenic_score": 125.74,
-        "safety_score": 72.73,
-        "therapeutic_window": 53.01,
-        "bbb_permeability": "HIGH (CPP-like)",
-        "clinical_status": "INSUFFICIENT"
-    },
-    {
-        "sequence": "RRKRRK",
-        "description": "Arg-Lys Alternating Cationic",
-        "pathogenic_score": 125.74,
-        "safety_score": 72.73,
-        "therapeutic_window": 53.01,
-        "bbb_permeability": "HIGH (CPP-like)",
-        "clinical_status": "INSUFFICIENT"
-    },
-    {
-        "sequence": "KRKRKR",
-        "description": "Lys-Arg Alternating Core",
-        "pathogenic_score": 125.74,
-        "safety_score": 72.73,
-        "therapeutic_window": 53.01,
-        "bbb_permeability": "HIGH (CPP-like)",
-        "clinical_status": "INSUFFICIENT"
-    },
-    {
-        "sequence": "RRRR",
-        "description": "Tetra-Arginine Minimal Core",
-        "pathogenic_score": 98.38,
-        "safety_score": 45.37,
-        "therapeutic_window": 53.01,
-        "bbb_permeability": "HIGH (CPP-like)",
-        "clinical_status": "INSUFFICIENT"
-    },
-    {
-        "sequence": "PGGGQ",
-        "description": "Endogenous Tau Flanking Barrier",
-        "pathogenic_score": 60.95,
-        "safety_score": 7.94,
-        "therapeutic_window": 53.01,
-        "bbb_permeability": "MODERATE/LOW",
-        "clinical_status": "HIGH-PRIORITY HIT"
-    },
-    {
-        "sequence": "PRPRPR",
-        "description": "Proline-Arginine Disruptor",
-        "pathogenic_score": 136.57,
-        "safety_score": 83.56,
-        "therapeutic_window": 53.01,
-        "bbb_permeability": "MODERATE/LOW",
-        "clinical_status": "INSUFFICIENT"
-    },
-    {
         "sequence": "PGRGRG",
         "description": "Pro-Gly-Arg Flexible Shield",
-        "pathogenic_score": 88.31,
-        "safety_score": 35.3,
-        "therapeutic_window": 53.01,
-        "bbb_permeability": "MODERATE/LOW",
+        "pathogenic_score": 79.73,
+        "safety_score": 21.2,
+        "therapeutic_window": 58.53,
+        "bbb_permeability": "HIGH (CPP-like)",
         "clinical_status": "HIGH-PRIORITY HIT"
-    },
-    {
-        "sequence": "GPRKPG",
-        "description": "Pro-Gly Hinged Blocker",
-        "pathogenic_score": 105.6,
-        "safety_score": 52.59,
-        "therapeutic_window": 53.01,
-        "bbb_permeability": "MODERATE/LOW",
-        "clinical_status": "INSUFFICIENT"
     },
     {
         "sequence": "RWRWRW",
         "description": "Arg-Trp Intercalating Peptide",
-        "pathogenic_score": 84.7,
-        "safety_score": 31.69,
-        "therapeutic_window": 53.01,
-        "bbb_permeability": "MODERATE/LOW",
+        "pathogenic_score": 92.76,
+        "safety_score": 37.3,
+        "therapeutic_window": 55.46,
+        "bbb_permeability": "HIGH (CPP-like)",
         "clinical_status": "HIGH-PRIORITY HIT"
     },
     {
         "sequence": "RYRYRY",
         "description": "Arg-Tyr Amphipathic Blocker",
-        "pathogenic_score": 84.7,
-        "safety_score": 31.69,
-        "therapeutic_window": 53.01,
-        "bbb_permeability": "MODERATE/LOW",
+        "pathogenic_score": 87.66,
+        "safety_score": 32.8,
+        "therapeutic_window": 54.86,
+        "bbb_permeability": "HIGH (CPP-like)",
         "clinical_status": "HIGH-PRIORITY HIT"
+    },
+    {
+        "sequence": "PRPRPR",
+        "description": "Proline-Arginine Disruptor",
+        "pathogenic_score": 84.11,
+        "safety_score": 30.1,
+        "therapeutic_window": 54.01,
+        "bbb_permeability": "HIGH (CPP-like)",
+        "clinical_status": "HIGH-PRIORITY HIT"
+    },
+    {
+        "sequence": "GGGGGG",
+        "description": "Hexa-Glycine (Flexible Control)",
+        "pathogenic_score": 58.56,
+        "safety_score": 5.5,
+        "therapeutic_window": 53.06,
+        "bbb_permeability": "MODERATE/LOW",
+        "clinical_status": "INSUFFICIENT"
+    },
+    {
+        "sequence": "PGGGQ",
+        "description": "Endogenous Tau Flanking Barrier",
+        "pathogenic_score": 53.33,
+        "safety_score": 5.2,
+        "therapeutic_window": 48.13,
+        "bbb_permeability": "MODERATE/LOW",
+        "clinical_status": "INSUFFICIENT"
     },
     {
         "sequence": "RFRFRF",
         "description": "Arg-Phe Hydrophobic Competitor",
-        "pathogenic_score": 84.7,
-        "safety_score": 31.69,
-        "therapeutic_window": 53.01,
+        "pathogenic_score": 83.16,
+        "safety_score": 35.8,
+        "therapeutic_window": 47.36,
+        "bbb_permeability": "HIGH (CPP-like)",
+        "clinical_status": "HIGH-PRIORITY HIT"
+    },
+    {
+        "sequence": "GPRKPG",
+        "description": "Pro-Gly Hinged Blocker",
+        "pathogenic_score": 70.69,
+        "safety_score": 25.4,
+        "therapeutic_window": 45.29,
+        "bbb_permeability": "HIGH (CPP-like)",
+        "clinical_status": "HIGH-PRIORITY HIT"
+    },
+    {
+        "sequence": "RRRR",
+        "description": "Tetra-Arginine Minimal Core",
+        "pathogenic_score": 63.79,
+        "safety_score": 34.5,
+        "therapeutic_window": 29.29,
         "bbb_permeability": "MODERATE/LOW",
         "clinical_status": "HIGH-PRIORITY HIT"
     },
     {
         "sequence": "AAAAAA",
         "description": "Hexa-Alanine (Inert Control)",
-        "pathogenic_score": 43.66,
-        "safety_score": -9.35,
-        "therapeutic_window": 53.01,
-        "bbb_permeability": "MODERATE/LOW",
-        "clinical_status": "INSUFFICIENT"
-    },
-    {
-        "sequence": "GGGGGG",
-        "description": "Hexa-Glycine (Flexible Control)",
-        "pathogenic_score": 43.66,
-        "safety_score": -9.35,
-        "therapeutic_window": 53.01,
+        "pathogenic_score": 29.76,
+        "safety_score": 2.5,
+        "therapeutic_window": 27.26,
         "bbb_permeability": "MODERATE/LOW",
         "clinical_status": "INSUFFICIENT"
     },
     {
         "sequence": "RRRRRR",
         "description": "Hexa-Arginine (H-ARD)",
-        "pathogenic_score": 86.03,
-        "safety_score": 49.76,
-        "therapeutic_window": 36.27,
-        "bbb_permeability": "HIGH (CPP-like)",
+        "pathogenic_score": 70.88,
+        "safety_score": 50.5,
+        "therapeutic_window": 20.38,
+        "bbb_permeability": "MODERATE/LOW",
+        "clinical_status": "INSUFFICIENT"
+    },
+    {
+        "sequence": "RRKRRK",
+        "description": "Arg-Lys Alternating Cationic",
+        "pathogenic_score": 68.54,
+        "safety_score": 57.5,
+        "therapeutic_window": 11.04,
+        "bbb_permeability": "MODERATE/LOW",
         "clinical_status": "INSUFFICIENT"
     },
     {
         "sequence": "RRRRRRRR",
         "description": "Octa-Arginine Dense Cluster",
-        "pathogenic_score": 104.75,
-        "safety_score": 68.48,
-        "therapeutic_window": 36.27,
-        "bbb_permeability": "HIGH (CPP-like)",
+        "pathogenic_score": 74.14,
+        "safety_score": 66.5,
+        "therapeutic_window": 7.64,
+        "bbb_permeability": "MODERATE/LOW",
+        "clinical_status": "INSUFFICIENT"
+    },
+    {
+        "sequence": "KRKRKR",
+        "description": "Lys-Arg Alternating Core",
+        "pathogenic_score": 67.37,
+        "safety_score": 61.0,
+        "therapeutic_window": 6.37,
+        "bbb_permeability": "MODERATE/LOW",
+        "clinical_status": "INSUFFICIENT"
+    },
+    {
+        "sequence": "KKKKKK",
+        "description": "Hexa-Lysine",
+        "pathogenic_score": 63.86,
+        "safety_score": 71.5,
+        "therapeutic_window": -7.64,
+        "bbb_permeability": "MODERATE/LOW",
         "clinical_status": "INSUFFICIENT"
     }
 ]

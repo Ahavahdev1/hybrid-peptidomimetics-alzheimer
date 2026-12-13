@@ -51,7 +51,17 @@ def calcular_carga_ph(seq: str, ph: float, capped: bool = True) -> float:
             charge -= 1.0 / (1.0 + 10.0 ** (PKA_NEG[aa] - ph))
     return charge
 
-def calcular_pi(seq: str, capped: bool = True) -> float:
+def calcular_pi(seq: str, capped: bool = True) -> str:
+    has_acidic = (not capped) or any(aa in PKA_NEG for aa in seq)
+    has_basic = (not capped) or any(aa in PKA_POS for aa in seq)
+
+    # Peptídeos capeados puramente catiônicos não possuem grupo ácido para zerar a carga
+    if has_basic and not has_acidic:
+        max_pka = max((PKA_POS[aa] for aa in seq if aa in PKA_POS), default=10.0)
+        return f">{max_pka:.1f}"
+    if not has_basic and not has_acidic:
+        return "N/A (Neutral)"
+
     low, high = 0.0, 14.0
     for _ in range(40):
         mid = (low + high) / 2.0
@@ -59,7 +69,7 @@ def calcular_pi(seq: str, capped: bool = True) -> float:
             low = mid
         else:
             high = mid
-    return round((low + high) / 2.0, 2)
+    return f"{round((low + high) / 2.0, 2):.2f}"
 
 def analisar_admet(seq: str, description: str, capped: bool = True) -> Dict[str, Any]:
     seq = seq.upper().strip()
@@ -141,11 +151,11 @@ def main():
     print("=" * 115)
     print("=== IN SILICO ADMET & PHYSICOCHEMICAL PROFILER (CAPPED PEPTIDOMIMETICS: Ac-SEQ-NH2) ===")
     print("=" * 115)
-    print(f"{'PEPTIDE':<14} | {'MW(Da)':<7} | {'Q(7.4)':<6} | {'pI':<5} | {'GRAVY':<6} | {'SIGMA':<5} | {'SELF-AGG RISK':<27} | {'BBB PERMEABILITY'}")
+    print(f"{'PEPTIDE':<14} | {'MW(Da)':<7} | {'Q(7.4)':<6} | {'pI':<6} | {'GRAVY':<6} | {'SIGMA':<5} | {'SELF-AGG RISK':<27} | {'BBB PERMEABILITY'}")
     print("-" * 115)
 
     for r in report:
-        print(f"{r['sequence']:<14} | {r['mw_da']:<7.2f} | {r['charge_ph74']:+<6.2f} | {r['pI']:<5.2f} | {r['gravy']:<6.3f} | {r['sigma_serum']:<5.3f} | {r['self_agg_risk']:<27} | {r['bbb_permeability']}")
+        print(f"{r['sequence']:<14} | {r['mw_da']:<7.2f} | {r['charge_ph74']:+<6.2f} | {str(r['pI']):<6} | {r['gravy']:<6.3f} | {r['sigma_serum']:<5.3f} | {r['self_agg_risk']:<27} | {r['bbb_permeability']}")
 
     with open("admet_profile_report.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=report[0].keys())
