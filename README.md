@@ -120,17 +120,32 @@ The complete manuscript detailing the thermodynamic modeling, high-throughput sc
 * **LaTeX Source:** [`manuscript.tex`](./manuscript.tex)
 ---
 
-## 8. Open Science, Non-Commercial License & No-Patent Pledge
+## 8. Intellectual Property Governance, Open Science & Commercial Distinction
 
-This research is released as **Defensive Prior Art** without patents so that no corporation can monopolize these molecules, and under a **Non-Commercial ShareAlike** license so that no third party can commercially exploit this work:
+To maintain complete legal transparency and safeguard the humanitarian mission of this work, an explicit distinction is established between the **Open Alzheimer's Research** and the **Commercial MEA Platform Engine**:
 
-* **Code, Data & Manuscript:** Licensed under **[CC BY-NC-SA 4.0](./LICENSE)** (Attribution – **NonCommercial** – ShareAlike).
-* **Prior-Art / Anti-Patent Protection:** Peptide leads (`Ac-PGRGRG-NH2` and `Ac-RWRWRW-NH2`) and their Tau-disruption application are permanently dedicated to the public domain to prevent patent monopolies.
-* **Public Health Exception:** Academic laboratories, non-profits, and public-health organizations are explicitly welcome to validate, synthesize, and advance these candidates for humanitarian, non-profit patient access.
-* **Scientific Note:** All leads reported here are *in silico* predictions awaiting experimental wet-lab validation (ThT, CD, TEM). Researchers running the benchtop protocol are welcome to open an Issue or Pull Request with raw experimental CSV results.
+### 🕊️ 1. Alzheimer's Research & Tau Disruptors (100% FREE & ZERO ROYALTIES — 0%)
+* **Absolute Royalty-Free Access (0%):** The lead peptidomimetic sequences disclosed in this repository (`Ac-PGRGRG-NH2`, `Ac-RWRWRW-NH2`, etc.) and their mechanism of targeting Tau steric-zipper nucleation cores are permanently **free of any royalties or licensing fees**.
+* **Defensive Prior Art (Anti-Monopoly Pledge):** The public disclosure of these structures, along with their thermodynamic and ADMET datasets, establishes defensive prior art. This legally invalidates novelty for subsequent patent claims, preventing pharmaceutical monopolies from patenting these specific molecules.
+* **Dedicated Humanitarian Purpose:** Dedicated in loving memory of **Maria Aparecida Desidera**. Academic institutions, university labs, non-profit foundations, and public health systems (e.g., SUS) are expressly granted full freedom to synthesize, benchmark, and advance these molecules for non-profit, affordable patient access.
+* **Code, Data & Manuscript License:** Released under **[CC BY-NC-SA 4.0](./LICENSE)** (Attribution – NonCommercial – ShareAlike).
+* **Scientific Validation Notice:** All leads reported here are *in silico* predictions awaiting experimental wet-lab validation (ThT, CD, TEM). Researchers executing benchtop protocols are invited to open an Issue or Pull Request with raw CSV findings.
 
 ---
 
+### 💼 2. Commercial Drug Candidates via MEA Platform (The 1.5% Royalty Clause)
+* **Proprietary MEA Drug Discovery Engine:** The core algorithmic architecture, quantum-resonance screening pipelines, and predictive simulation engines remain the intellectual property of the MEA ecosystem.
+* **Commercial Royalty Framework (1.5%):** Any **new molecular candidates**, custom-screened chemical libraries, or tailored therapeutic leads generated commercially for enterprise biotechs or pharmaceutical partners via the MEA Platform operate under a standard **1.5% commercialization royalty / success-fee agreement**.
+* **Open Science Sustainability Fund:** The 1.5% revenue stream generated from enterprise commercial contracts directly funds high-performance cloud compute infrastructure and sustains ongoing, unpatented humanitarian research initiatives.
+
+---
+
+### ⚖️ Intellectual Property Summary
+
+| Asset / Discovery | Legal Status | Patentability | Royalties |
+|---|:---:|:---:|:---:|
+| **Tau Inhibitor Leads (This Repository)** | Public Domain Dedication / CC BY-NC-SA 4.0 | ❌ No (Defensive Prior Art) | **0% (Free & Open)** |
+| **New Custom Leads Generated via MEA Platform** | Commercial Enterprise License | ✅ Yes (By Commercial Client) | **1.5% (MEA Royalty)** |
 ## 9. Cryptographic Integrity & Timestamp Proof (SHA-256)
 
 To establish verifiable **Prior Art** and guarantee byte-for-byte integrity of the manuscript, screening datasets, figures, and simulation scripts:
